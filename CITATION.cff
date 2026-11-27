@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "sensor-qc-pipeline: quality control and traceable reporting for sensor data"
+authors:
+  - family-names: Salehi
+    given-names: Masoud
+version: 0.2.0
+license: MIT
+repository-code: "https://github.com/Salehi-Masoud/sensor-qc-pipeline"
+keywords:
+  - sensor data
+  - data quality
+  - quality control
+  - air quality
+  - reproducibility
+  - large language models

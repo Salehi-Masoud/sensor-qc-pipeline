@@ -1,0 +1,81 @@
+# Example settings for an indoor air-quality sensor.
+# Every threshold lives here; the code has none.
+
+[project]
+name = "Example office (synthetic data)"
+
+[input]
+timestamp = "Time"
+reading_id = "Reading ID"
+timestamp_format = "%Y-%m-%d %H:%M:%S"
+interval_minutes = 10
+
+[input.channels]          # column in the CSV = channel name
+"PM 2.5" = "pm25"
+"PM 10" = "pm10"
+"CO2" = "co2"
+"Temperature" = "temperature"
+"Humidity" = "humidity"
+
+[qc]
+warmup_gap_minutes = 15   # drop the first reading after a gap longer than this (0 = off)
+anomaly_window_minutes = 120   # length of the centred time window (minutes)
+anomaly_threshold = 8.0   # robust z-score (median and MAD) above which a value is flagged
+anomaly_channels = ["pm25", "pm10", "co2"]
+max_gap_minutes = 10      # fill only gaps up to this length
+min_coverage_pct = 70     # a day needs this share of measured values in the window
+
+# Smallest spread used in the z-score, per channel (same unit as the channel).
+# It stops tiny changes in a very steady signal from being flagged: with the
+# values below, a CO2 reading is flagged only if it is more than 8 x 10 = 80 ppm
+# away from the local median. Set it near the sensor's noise level (datasheet).
+[qc.anomaly_min_scale]
+co2 = 10
+pm25 = 1
+pm10 = 1
+
+# Plausible ranges: values outside are physically impossible or a sensor fault.
+[qc.range.pm25]
+min = 0
+max = 1000
+[qc.range.pm10]
+min = 0
+max = 1500
+[qc.range.co2]
+min = 300
+max = 10000
+[qc.range.temperature]
+min = -20
+max = 60
+[qc.range.humidity]
+min = 0
+max = 100
+
+[window]                  # occupied hours; days outside are out of scope
+days = ["Mon", "Tue", "Wed", "Thu", "Fri"]
+start = "08:00"
+end = "18:00"
+
+[channels.pm25]
+label = "PM2.5"
+unit = "µg/m³"
+[channels.pm10]
+label = "PM10"
+unit = "µg/m³"
+[channels.co2]
+label = "CO₂"
+unit = "ppm"
+[channels.temperature]
+label = "Temperature"
+unit = "°C"
+[channels.humidity]
+label = "Relative humidity"
+unit = "%"
+
+# Public reference values, used only for comparison.
+[limits.pm25]
+value = 15
+source = "WHO Air Quality Guidelines 2021, 24-hour"
+[limits.pm10]
+value = 45
+source = "WHO Air Quality Guidelines 2021, 24-hour"
